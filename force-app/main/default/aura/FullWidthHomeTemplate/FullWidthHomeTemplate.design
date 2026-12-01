@@ -1,0 +1,5 @@
+<design:component label="Full Width Home Template">
+    <flexipage:template>
+        <flexipage:region name="main" defaultWidth="XLARGE" />
+    </flexipage:template>
+</design:component>

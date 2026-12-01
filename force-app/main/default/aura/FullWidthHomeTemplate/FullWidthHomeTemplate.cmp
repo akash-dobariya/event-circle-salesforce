@@ -1,0 +1,10 @@
+<aura:component implements="lightning:homeTemplate" description="Full-width single-region Home Page layout.">
+    <aura:attribute name="main" type="Aura.Component[]" />
+    <div>
+        <lightning:layout>
+            <lightning:layoutItem size="12" flexibility="grow">
+                {!v.main}
+            </lightning:layoutItem>
+        </lightning:layout>
+    </div>
+</aura:component>

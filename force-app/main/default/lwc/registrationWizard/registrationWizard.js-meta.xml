@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  registrationWizard.js-meta.xml
+  ──────────────────────────────
+  LWC component metadata — controls WHERE this component can be placed.
+
+  Targets:
+    • lightningCommunity__Page        → Experience Cloud (community) pages
+    • lightningCommunity__Default     → default community page regions
+    • lightning__AppPage               → Lightning App Builder pages (optional)
+
+  isExposed = true  → makes it available in the Experience Builder drag-and-drop palette.
+  masterLabel       → the friendly name shown in the builder.
+-->
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+  <apiVersion>62.0</apiVersion>
+  <isExposed>true</isExposed>
+  <masterLabel>Event Registration Wizard</masterLabel>
+  <description>3-step wizard for event registration on Experience Cloud LWR pages.</description>
+  <targets>
+    <!-- Experience Cloud page targets (LWR + Aura sites) -->
+    <target>lightningCommunity__Page</target>
+    <target>lightningCommunity__Default</target>
+    <!-- Also usable inside Lightning App Builder for internal pages -->
+    <target>lightning__AppPage</target>
+  </targets>
+</LightningComponentBundle>
