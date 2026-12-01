@@ -6,10 +6,13 @@
 
 [![Salesforce API](https://img.shields.io/badge/Salesforce%20API-v67.0-00A1E0?style=flat-square&logo=salesforce&logoColor=white)](https://developer.salesforce.com/)
 [![Experience Cloud](https://img.shields.io/badge/Experience%20Cloud-LWR%20Ready-4F46E5?style=flat-square)](https://help.salesforce.com/)
-[![UI](https://img.shields.io/badge/Frontend-Lightning%20Web%20Components-047857?style=flat-square)](#attendee-experience-lwc)
+[![UI](https://img.shields.io/badge/Frontend-Lightning%20Web%20Components-047857?style=flat-square)](#1-public-attendee-portal-registrationwizard-lwc)
 [![Automation](https://img.shields.io/badge/Automation-Apex%20%2B%20Flows%20%2B%20Approvals-B45309?style=flat-square)](#architecture--end-to-end-lifecycle)
+[![Live Portal](https://img.shields.io/badge/Live%20Registration-Visit%20Site-10B981?style=flat-square)](https://orgfarm-99b3cc7d49-dev-ed.develop.my.site.com/)
 
 *Built by **EvoqTech** — turning public event sign-ups into clean, deduplicated CRM pipeline with zero manual administration.*
+
+**[Open Live Event Registration Portal →](https://orgfarm-99b3cc7d49-dev-ed.develop.my.site.com/)**
 
 </div>
 
@@ -34,6 +37,8 @@ Instead of stitching together external form tools, manual CSV imports, and disco
 ## Core Product Modules
 
 ### 1. Public Attendee Portal (`registrationWizard` LWC)
+> **Live Deployment:** https://orgfarm-99b3cc7d49-dev-ed.develop.my.site.com/
+
 Designed specifically for **Experience Cloud LWR** sites with a modern, mobile-first layout (`100dvh` edge-to-edge on mobile, centered card on desktop):
 - **3-Step Guided Flow:** Personal Info → Professional Background → Event Selection, followed by a dedicated **Confirmation View**.
 - **Smart Event Discovery:** Live search by event name, quick status filter pills (*All*, *Open*, *VIP Waitlist*), shimmer loading skeletons, and keyboard-accessible event cards.
