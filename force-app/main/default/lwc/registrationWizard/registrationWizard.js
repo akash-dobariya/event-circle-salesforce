@@ -44,6 +44,7 @@ export default class RegistrationWizard extends LightningElement {
   @track submissionOutcome = "";
   @track submittedEventName = "";
   @track submittedEventDate = null;
+  @track submittedEventPrice = "";
 
   // Inline toast banner
   @track toastVisible = false;
@@ -206,6 +207,13 @@ export default class RegistrationWizard extends LightningElement {
         hintLabel = "Unavailable";
       }
 
+      const price = evt.unitPrice != null ? Number(evt.unitPrice) : 0;
+      const isFree = price <= 0;
+      const priceLabel = isFree ? "Free" : this.formatPrice(price);
+      const priceBadgeClass = isFree
+        ? "price-pill price-pill--free"
+        : "price-pill price-pill--paid";
+
       return {
         ...evt,
         isFull,
@@ -216,6 +224,8 @@ export default class RegistrationWizard extends LightningElement {
         badgeClass,
         badgeLabel,
         hintLabel,
+        priceLabel,
+        priceBadgeClass,
         tabIndex: isDisabled ? "-1" : "0",
         radioClass: isSelected ? "radio-dot radio-dot--selected" : "radio-dot",
       };
@@ -509,6 +519,7 @@ export default class RegistrationWizard extends LightningElement {
         this.submissionOutcome = result;
         this.submittedEventName = chosenCard ? chosenCard.Name : "Selected Event";
         this.submittedEventDate = chosenCard ? chosenCard.Start_DateTime__c : null;
+        this.submittedEventPrice = chosenCard ? chosenCard.priceLabel : "";
         this.currentStep = "done";
         this.closeToast();
         if (this._wiredEventsResult) {
@@ -536,11 +547,26 @@ export default class RegistrationWizard extends LightningElement {
     this.submissionOutcome = "";
     this.submittedEventName = "";
     this.submittedEventDate = null;
+    this.submittedEventPrice = "";
     this.currentStep = "3";
   }
 
   handleStartFresh() {
     this.resetForm();
+  }
+
+  formatPrice(amount) {
+    try {
+      const decimals = Number.isInteger(amount) ? 0 : 2;
+      return new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: "INR",
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+      }).format(amount);
+    } catch {
+      return `₹${amount}`;
+    }
   }
 
   extractErrorMessage(error) {
@@ -608,5 +634,6 @@ export default class RegistrationWizard extends LightningElement {
     this.submissionOutcome = "";
     this.submittedEventName = "";
     this.submittedEventDate = null;
+    this.submittedEventPrice = "";
   }
 }

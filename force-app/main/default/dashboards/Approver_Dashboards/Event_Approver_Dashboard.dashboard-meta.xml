@@ -87,7 +87,7 @@
                 <componentType>Column</componentType>
                 <decimalPrecision>-1</decimalPrecision>
                 <displayUnits>Auto</displayUnits>
-                <groupingColumn>CUST_NAME</groupingColumn>
+                <groupingColumn>PRODUCT_NAME</groupingColumn>
                 <header>Event-wise Total Registrations</header>
                 <legendPosition>Bottom</legendPosition>
                 <report>Approver_Reports/Approver_Event_Total_Registrations</report>
@@ -111,8 +111,8 @@
                 <componentType>ColumnGrouped</componentType>
                 <decimalPrecision>-1</decimalPrecision>
                 <displayUnits>Auto</displayUnits>
-                <groupingColumn>CUST_NAME</groupingColumn>
-                <groupingColumn>Registration__c.Status__c</groupingColumn>
+                <groupingColumn>Opportunity.Event_Product__c</groupingColumn>
+                <groupingColumn>Opportunity.Registration_Status__c</groupingColumn>
                 <header>VIP Requests per Event (Approved / Rejected / Pending)</header>
                 <legendPosition>Bottom</legendPosition>
                 <report>Approver_Reports/Approver_VIP_Requests_Per_Event</report>
@@ -131,25 +131,25 @@
                 <componentType>FlexTable</componentType>
                 <flexComponentProperties>
                     <flexTableColumn>
-                        <reportColumn>CHILD_NAME</reportColumn>
+                        <reportColumn>OPPORTUNITY_NAME</reportColumn>
                         <showSubTotal>false</showSubTotal>
                         <showTotal>false</showTotal>
                         <type>detail</type>
                     </flexTableColumn>
                     <flexTableColumn>
-                        <reportColumn>Registration__c.Email_ID__c</reportColumn>
+                        <reportColumn>Opportunity.Email_ID__c</reportColumn>
                         <showSubTotal>false</showSubTotal>
                         <showTotal>false</showTotal>
                         <type>detail</type>
                     </flexTableColumn>
                     <flexTableColumn>
-                        <reportColumn>Registration__c.Job_Title__c</reportColumn>
+                        <reportColumn>Opportunity.Job_Title__c</reportColumn>
                         <showSubTotal>false</showSubTotal>
                         <showTotal>false</showTotal>
                         <type>detail</type>
                     </flexTableColumn>
                     <flexTableSortInfo>
-                        <sortColumn>CHILD_NAME</sortColumn>
+                        <sortColumn>OPPORTUNITY_NAME</sortColumn>
                         <sortOrder>1</sortOrder>
                     </flexTableSortInfo>
                     <hideChatterPhotos>true</hideChatterPhotos>

@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Send_Event_Status_Email</name>
+        <label>Send Event Status Email</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>recipientAddresses</name>
+            <value>
+                <collectionElements>
+                    <elementReference>$Record.Email_ID__c</elementReference>
+                </collectionElements>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderType</name>
+            <value>
+                <inputConfiguratorMode>Custom</inputConfiguratorMode>
+                <stringValue>OrgWideEmailAddress</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderAddress</name>
+            <value>
+                <stringValue>akash.evoqtech@gmail.com</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>composeEmailContent</name>
+            <value>
+                <stringValue>True</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <elementReference>Email_Subject</elementReference>
+                <inputConfiguratorMode>Resource</inputConfiguratorMode>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>Email_Body</elementReference>
+                <inputConfiguratorMode>Resource</inputConfiguratorMode>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+        <offset>0</offset>
+        <versionString>3.0.1</versionString>
+    </actionCalls>
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Which_Status</name>
+        <label>Which Status</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Confirmed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Registration_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Confirmed</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Send_Event_Status_Email</targetReference>
+            </connector>
+            <label>Confirmed</label>
+        </rules>
+        <rules>
+            <name>Pending_Approval</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Registration_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Pending_Approval</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Send_Event_Status_Email</targetReference>
+            </connector>
+            <label>Pending Approval</label>
+        </rules>
+        <rules>
+            <name>Approved</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Registration_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Approved</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Send_Event_Status_Email</targetReference>
+            </connector>
+            <label>Approved</label>
+        </rules>
+        <rules>
+            <name>Rejected</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Registration_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Rejected</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Send_Event_Status_Email</targetReference>
+            </connector>
+            <label>Rejected</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>Attendee_Name</name>
+        <dataType>String</dataType>
+        <expression>IF(CONTAINS({!$Record.Name}, &quot; — &quot;), LEFT({!$Record.Name}, FIND(&quot; — &quot;, {!$Record.Name}) - 1), {!$Record.Name})</expression>
+    </formulas>
+    <formulas>
+        <name>Booking_Ref</name>
+        <dataType>String</dataType>
+        <expression>&quot;REG-&quot; &amp; MID({!$Record.Id}, 10, 6)</expression>
+    </formulas>
+    <formulas>
+        <name>Email_Body</name>
+        <dataType>String</dataType>
+        <expression>CASE({!$Record.Registration_Status__c},
+&quot;Confirmed&quot;, {!Body_A},
+&quot;Pending_Approval&quot;, {!Body_B_Pending},
+&quot;Approved&quot;, {!Body_C},
+&quot;Rejected&quot;, {!Body_D},
+&quot;&quot;)</expression>
+    </formulas>
+    <formulas>
+        <name>Email_Subject</name>
+        <dataType>String</dataType>
+        <expression>CASE({!$Record.Registration_Status__c},
+&quot;Confirmed&quot;, &quot;You&apos;re confirmed for &quot; &amp; {!Get_Event.Name} &amp; &quot; 🎉&quot;,
+&quot;Pending_Approval&quot;, &quot;We received your VIP request for &quot; &amp; {!Get_Event.Name} &amp; &quot; ⏳&quot;,
+&quot;Approved&quot;, &quot;You&apos;re in! VIP access to &quot; &amp; {!Get_Event.Name} &amp; &quot; ✨&quot;,
+&quot;Rejected&quot;, &quot;An update on your &quot; &amp; {!Get_Event.Name} &amp; &quot; request&quot;,
+&quot;&quot;)</expression>
+    </formulas>
+    <interviewLabel>Opportunity Event Status Email {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Opportunity Event Status Email</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Event</name>
+        <label>Get Event</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Which_Status</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Event_Product__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Product2</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Event</targetReference>
+        </connector>
+        <filterFormula>AND(NOT(ISBLANK({!$Record.Event_Product__c})), NOT(ISBLANK({!$Record.Email_ID__c})), OR(ISNEW(), ISCHANGED({!$Record.Registration_Status__c})))</filterFormula>
+        <object>Opportunity</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>Body_A</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Hi {!Attendee_Name},
+
+Great news — your seat for {!Get_Event.Name} is officially confirmed!
+
+📅 Date &amp; Time: {!Get_Event.Start_DateTime__c}
+🎟️ Booking ref: {!Booking_Ref}
+
+Show this email at the entrance for a smooth check-in. See you there!
+
+Warm regards,
+The Events Team · EvoqTech</text>
+    </textTemplates>
+    <textTemplates>
+        <name>Body_B_Pending</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Hi {!Attendee_Name},
+
+Thank you for registering for {!Get_Event.Name}!
+
+Because this event is currently at capacity, your request has been routed to our Event Coordinator for VIP review.
+
+📅 Date &amp; Time: {!Get_Event.Start_DateTime__c}
+🎟️ Request ref: {!Booking_Ref}
+
+We&apos;ll email you as soon as a decision is made.
+
+Warm regards,
+The Events Team · EvoqTech</text>
+    </textTemplates>
+    <textTemplates>
+        <name>Body_C</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Hi {!Attendee_Name},
+
+Even though {!Get_Event.Name} was fully booked, our Event Coordinator has personally approved your special request!
+
+📅 Date &amp; Time: {!Get_Event.Start_DateTime__c}
+🎟️ VIP ref: {!Booking_Ref}
+
+Show this email at the VIP desk. See you there!
+
+Warm regards,
+The Events Team · EvoqTech</text>
+    </textTemplates>
+    <textTemplates>
+        <name>Body_D</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Hi {!Attendee_Name},
+
+Thank you for your interest in {!Get_Event.Name}. Unfortunately, we&apos;ve reached maximum capacity and can&apos;t accommodate your special request this time.
+
+The good news: new events open regularly — we&apos;d love to see you at the next one!
+
+With appreciation,
+The Events Team · EvoqTech</text>
+    </textTemplates>
+</Flow>

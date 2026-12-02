@@ -22,8 +22,10 @@
         <profile>Event Approver</profile>
     </profileActionOverrides>
     <tabs>standard-home</tabs>
-    <tabs>Registration__c</tabs>
-    <tabs>Event__c</tabs>
+    <tabs>standard-Opportunity</tabs>
+    <tabs>standard-Product2</tabs>
+    <tabs>standard-Quote</tabs>
+    <tabs>standard-Order</tabs>
     <tabs>standard-Lead</tabs>
     <tabs>standard-Contact</tabs>
     <tabs>standard-Dashboard</tabs>

@@ -22,10 +22,12 @@
         <profile>Event Organizer</profile>
     </profileActionOverrides>
     <tabs>standard-home</tabs>
-    <tabs>Event__c</tabs>
-    <tabs>Registration__c</tabs>
-    <tabs>standard-Lead</tabs>
+    <tabs>standard-Product2</tabs>
     <tabs>standard-Opportunity</tabs>
+    <tabs>standard-Quote</tabs>
+    <tabs>standard-Order</tabs>
+    <tabs>standard-Pricebook2</tabs>
+    <tabs>standard-Lead</tabs>
     <tabs>standard-Contact</tabs>
     <tabs>standard-Dashboard</tabs>
     <tabs>standard-report</tabs>
